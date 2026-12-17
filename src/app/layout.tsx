@@ -15,8 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="header">
           <div className="wrap head-in">
-            <Link href="/" className="brand">{profile.fullName}</Link>
+            <Link href="/" className="brand"><span className="logo">ZH</span>{profile.fullName}</Link>
             <Nav />
+            <a className="btn primary sm" href="/#kontak">Kontak Saya</a>
           </div>
         </header>
         <main className="wrap">{children}</main>
