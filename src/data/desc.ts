@@ -1,0 +1,36 @@
+// Penjelasan singkat tiap bagian (ringkasan dari judul bagian di CV, bukan data baru).
+export const groupDesc: string[] = [
+  "Memuat pengalaman yang berkaitan dengan etika profesi: organisasi profesi yang diikuti, kegiatan pertemuan etika keprofesian, serta pengalaman kerja keinsinyuran.",
+  "Memuat praktik profesi, pendidikan, pelatihan, dan penugasan kerja yang berkaitan dengan profesionalisme keinsinyuran.",
+  "Memuat pengalaman bekerja, mengikuti pelatihan, dan berperan aktif dalam penerapan keselamatan, kesehatan, keamanan kerja, dan lingkungan (K3L).",
+  "Memuat praktik keinsinyuran di bidang pendidikan, penelitian, pembuatan produk, proyek, laporan teknis, dan hak cipta.",
+  "Memuat studi kasus proyek, pelayanan kepada masyarakat, dukungan terhadap tugas pemerintah dan pembangunan, serta pengajaran.",
+  "Memuat kegiatan sebagai narasumber, peserta seminar dan workshop, penyuluhan kepada masyarakat, peran dalam pertemuan ilmiah, dan penulisan buku.",
+];
+
+export const blockDesc: Record<string, string> = {
+  "1A": "Organisasi profesi yang diikuti, status keanggotaan, dan tahun keikutsertaan.",
+  "1B": "Keikutsertaan dalam pertemuan etika keprofesian sebagai pembicara, peserta, atau panitia, menurut tingkat penyelenggaraan.",
+  "1C": "Sertifikat dan surat keterangan sebagai bukti pengalaman kerja keinsinyuran.",
+  "2A": "Praktik profesi keinsinyuran pada lembaga formal dan non-formal.",
+  "2B": "Jenjang pendidikan lanjutan.",
+  "2C": "Pelatihan profesionalisme, kepemimpinan, dan manajerial yang dibuktikan dengan sertifikat.",
+  "2D": "Pengangkatan, jabatan, dan penugasan kerja.",
+  "3A": "Peran dalam menerapkan K3 di tempat kerja.",
+  "3B": "Pelatihan, workshop, dan seminar di bidang K3L, termasuk simulasi.",
+  "3C": "Peran aktif dalam pelaksanaan K3L.",
+  "4A": "Pengembangan hasil pendidikan dan penelitian, penerapan mata kuliah, penelitian lokal/universitas, serta pembuatan produk untuk masyarakat atau industri.",
+  "4B": "Pekerjaan atau proyek keinsinyuran yang dijalani.",
+  "4C": "Laporan dan paparan teknis kepada atasan, hasil pekerjaan, monitoring dan evaluasi, serta laporan pertanggungjawaban.",
+  "4D": "Paparan dan diskusi pada pertemuan teknis dalam tim.",
+  "4E": "Karya lain di luar kategori di atas, berupa hak cipta.",
+  "5A": "Studi kasus keinsinyuran yang dikelompokkan menurut jenis permasalahan proyek.",
+  "5B": "Pelayanan kepada masyarakat di bidang keinsinyuran.",
+  "5C": "Kegiatan yang menunjang tugas umum pemerintah dan pembangunan.",
+  "5D": "Pengangkatan dan penugasan sebagai pengajar.",
+  "6A": "Kegiatan sebagai pakar atau narasumber.",
+  "6B": "Seminar dan workshop yang diikuti sebagai peserta.",
+  "6C": "Pelatihan dan penyuluhan yang diberikan kepada masyarakat.",
+  "6D": "Peran aktif dalam pertemuan ilmiah dan workshop.",
+  "6H": "Buku yang ditulis.",
+};
