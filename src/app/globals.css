@@ -218,3 +218,44 @@ body{color:var(--ink)}
  .edu,.cards{grid-template-columns:1fr}
  .head-in{flex-wrap:wrap}.nav{margin-left:0}
 }
+
+/* tipografi */
+body{font-family:var(--font-main),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,strong{letter-spacing:-.01em}
+.hero2 h1{font-weight:800;letter-spacing:-.025em}
+.sec h2,.gallery h2,.articles h2,.contact h2{font-weight:800;letter-spacing:-.02em}
+.cards .num{font-size:0}
+
+/* ===== Gaya bagian melebar (band) ===== */
+:root{--accent:#244f96;--link:#244f96;--soft:#f3f6fb;--line:#e3e9f2;--ink:#14233b;--mute:#5b6a80;--navy:#173a6e}
+body{overflow-x:hidden}
+.home{margin-bottom:-64px}
+main{padding-bottom:64px}
+.band{width:100vw;margin-left:calc(50% - 50vw);padding:80px 0;background:#fff}
+.band.alt{background:var(--soft)}
+.band.hero-band{background:linear-gradient(180deg,#eaf0f9 0,#f6f9fd 70%,#fff 100%);padding:56px 0 48px}
+.band-in{max-width:1240px;margin:0 auto;padding:0 40px}
+.band .sec,.band .gallery,.band .articles,.band .contact,.band .logos{margin-top:0;padding-top:0;border-top:none}
+.band.hero-band .logos{margin-top:48px;padding-top:0}
+.band.alt .ecard,.band.alt .cards a,.band.alt .bento li{background:#fff}
+.hero2{margin-top:0;padding:0;background:none;border:none;border-radius:0}
+.hero2 h1{font-size:2.8rem}
+.hero2 h1 span{color:var(--accent)}
+.pcard,.pcard2,.ecard,.cards a,.articles .feat,.articles .posts a{box-shadow:0 1px 3px rgba(20,35,59,.06)}
+.pcard2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;align-self:start}
+.pcard2>strong{display:block;margin-bottom:8px}
+.pcard2 dl{margin:0}
+.pcard2 dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}
+.pcard2 dt{color:var(--mute);flex:none}
+.pcard2 dd{margin:0;font-weight:600;text-align:right}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:56px;margin-top:8px}
+.about{max-width:none}
+.sec h2,.gallery h2,.articles h2,.contact h2{font-size:1.9rem}
+.footer{background:var(--navy);border-top:none;color:#dbe4f2;margin-top:0;padding:26px 0}
+.footer b{color:#fff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.9rem}
+.header{border-bottom:1px solid var(--line)}
+.logos h2{color:var(--mute)}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.band{padding:56px 0}.band-in{padding:0 20px}.hero2 h1{font-size:2.1rem}}
+.band.alt .ecard.hl{background:var(--accent)}
+.band .ecard.hl .links a{color:#fff}

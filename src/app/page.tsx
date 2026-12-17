@@ -159,13 +159,31 @@ function Articles() {
   );
 }
 
+const GROUP_ICONS = [
+  "M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z",
+  "M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+  "M12 2 4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z",
+  "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z",
+  "M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z",
+  "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+];
+
+function CardIcon({ d }: { d: string }) {
+  return (
+    <span className="num" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={d} /></svg>
+    </span>
+  );
+}
+
 export default function Home() {
   return (
-    <>
+    <div className="home">
+      <div className="band hero-band"><div className="band-in">
       <section className="hero2">
         <div className="hero2-text">
           <span className="eyebrow">Dosen Teknik Informatika · UHAMKA</span>
-          <h1>{profile.fullName}</h1>
+          <h1>Ir. Zuhri Halim, <span>S.Kom., M.Kom.</span></h1>
           <div className="pills">
             <span>Data Mining</span>
             <span>Sistem Informasi</span>
@@ -195,11 +213,13 @@ export default function Home() {
       </section>
 
       <LogoCloud />
+      </div></div>
 
+      <div className="band "><div className="band-in">
       <section className="sec" id="tentang">
         <span className="eyebrow">Tentang</span>
         <h2>Mengajar, meneliti, dan mengabdi</h2>
-        <div className="about">
+        <div className="about-grid"><div className="about">
           <p>
             Saya anggota organisasi profesi <Ext href="https://www.iaeng.org/">IAENG</Ext> (sejak 2024),{" "}
             <Ext href="https://www.asosiasidosenindonesia.id/">ADI</Ext> (sejak 2018), dan{" "}
@@ -229,8 +249,22 @@ export default function Home() {
             <IconLink href={`https://wa.me/${profile.phoneIntl}`} d={ICON.chat} ext>WhatsApp</IconLink>
           </div>
         </div>
+        <aside className="pcard2">
+          <strong>Profil Singkat</strong>
+          <dl>
+            <div><dt>Gelar</dt><dd>Ir., S.Kom., M.Kom.</dd></div>
+            <div><dt>Status</dt><dd>Dosen Tetap</dd></div>
+            <div><dt>Program Studi</dt><dd>Teknik Informatika</dd></div>
+            <div><dt>Fakultas</dt><dd>Teknologi Industri dan Informatika</dd></div>
+            <div><dt>Universitas</dt><dd>UHAMKA</dd></div>
+            <div><dt>Keanggotaan</dt><dd>IAENG, ADI, FKDP</dd></div>
+          </dl>
+        </aside>
+        </div>
       </section>
+      </div></div>
 
+      <div className="band alt"><div className="band-in">
       <section className="sec" id="pendidikan">
         <span className="eyebrow">Pendidikan</span>
         <h2>Riwayat pendidikan formal</h2>
@@ -258,7 +292,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div></div>
 
+      <div className="band "><div className="band-in">
       <section className="sec" id="rekam-jejak">
         <span className="eyebrow">Rekam Jejak</span>
         <h2>Rekam Jejak Profesional</h2>
@@ -270,7 +306,7 @@ export default function Home() {
           {groups.map((g, i) => (
             <li key={g.title}>
               <Link href={`/mata-kuliah/${i + 1}`}>
-                <span className="num">{i + 1}</span>
+                <CardIcon d={GROUP_ICONS[i] ?? ICON.doc} />
                 <strong>{g.title}</strong>
                 <span className="m">{groupDesc[i]}</span>
               </Link>
@@ -278,18 +314,24 @@ export default function Home() {
           ))}
           <li>
             <Link href="/publikasi">
-              <span className="num">★</span>
+              <CardIcon d={ICON.book} />
               <strong>Publikasi</strong>
               <span className="m">Daftar {publications.length} publikasi ilmiah beserta tahun dan tautan ke Google Scholar.</span>
             </Link>
           </li>
         </ul>
       </section>
+      </div></div>
 
+      <div className="band alt"><div className="band-in">
       <Gallery />
+      </div></div>
 
+      <div className="band"><div className="band-in">
       <Articles />
+      </div></div>
 
+      <div className="band alt"><div className="band-in">
       <section id="kontak" className="contact">
         <div className="contact-text">
           <span className="eyebrow">Kontak</span>
@@ -321,6 +363,7 @@ export default function Home() {
           <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
         </div>
       </section>
-    </>
+      </div></div>
+    </div>
   );
 }
