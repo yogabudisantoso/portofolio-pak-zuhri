@@ -46,7 +46,6 @@ const PARTNERS: { name: string; logo: string; href?: string }[] = [
   { name: "Asosiasi Dosen Indonesia", logo: "/images/logos/adi.png", href: "https://www.asosiasidosenindonesia.id/" },
   { name: "FKDP", logo: "/images/logos/fkdp.png", href: "https://fkdp.or.id/" },
   { name: "Microsoft", logo: "/images/logos/microsoft.svg", href: "https://learn.microsoft.com/credentials/" },
-  { name: "Pemerintah Kabupaten Banyumas", logo: "/images/logos/banyumas.png" },
 ];
 
 function LogoCloud() {
@@ -93,7 +92,7 @@ function activityPhotos() {
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
       .map((f) => {
         const raw = f.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]+/, "").replace(/[-_]+/g, " ").trim();
-        return { src: `/images/kegiatan/${encodeURIComponent(f)}`, caption: raw.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bQr\b/g, "QR") };
+        return { src: `/images/kegiatan/${encodeURIComponent(f)}`, caption: raw.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Qr|Ftii)\b/g, (w) => w.toUpperCase()) };
       });
   } catch {
     return [];
@@ -106,7 +105,7 @@ function Gallery() {
   return (
     <section className="gallery">
       <h2>Dokumentasi Kegiatan</h2>
-      <p className="note">Cuplikan kegiatan pengabdian kepada masyarakat di Desa Ciaruteun, Bogor.</p>
+      <p className="note">Cuplikan kegiatan saya, termasuk pengabdian kepada masyarakat di Desa Ciaruteun, Bogor.</p>
       <ul className="bento" data-n={photos.length}>
         {photos.map((p, i) => (
           <li key={p.src} className={`b${i % 8}`}>
